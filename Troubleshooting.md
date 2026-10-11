@@ -12,7 +12,7 @@ The rip script prints this when it can't find an `Apple_HFS` slice. Check:
 
 ## Drive says "No Media Inserted" with a disc in it
 
-**Test a known-good disc first** before declaring the CD dead. One disc in the stack showed no media while the drive was fine — the disc was the problem, not the drive.
+**Test a known-good disc first** before declaring the CD dead — and **try the other drive**. One disc in the stack showed no media on the LG drive but imaged fine on the GP60NB60 (both slices). Aged 1990s CDs are picky about hardware; the disc is guilty only after two drives say so.
 
 ## The rip "succeeds" but the ISO is stale
 

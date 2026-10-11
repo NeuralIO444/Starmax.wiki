@@ -4,7 +4,7 @@ Turns an OS 9-era HFS CD into a permanent `.iso` archive plus an extracted folde
 
 ## What you need
 
-- **A USB CD/DVD drive.** Any ~$25 one works; skip Apple's SuperDrive. Proven on an LG `HL-DT-ST BD-RE WH16NS40` (firmware 1.02) plugged into a Mac Studio (Apple Silicon).
+- **A USB CD/DVD drive.** Preferred: HL-DT-ST DVDRAM **GP60NB60** (rev LI02) — more reliable on aged 1990s CDs. Secondary: LG `HL-DT-ST BD-RE WH16NS40` (firmware 1.02). Tested on a Mac Studio (Apple Silicon). Skip Apple's SuperDrive.
 - **`impluse-hfs`**, built once:
   ```bash
   git clone https://github.com/boredzo/impluse-hfs.git ~/impluse-hfs
@@ -21,11 +21,13 @@ Turns an OS 9-era HFS CD into a permanent `.iso` archive plus an extracted folde
 2. **Run the rip script**, giving the disc a name:
    ```bash
    scripts/rip-old-mac-cd.sh "My CD Name"
+   # or, when auto-detect is ambiguous:
+   scripts/rip-old-mac-cd.sh "My CD Name" --device /dev/disk4s1s2 --slow
    ```
-   The name is optional; without one you get `OldMacCD-<timestamp>`.
+   The name is optional; without one it's auto-read from the volume (or `OldMacCD-<timestamp>`). **Names must be unique** — the script refuses to overwrite an existing ISO.
 3. **What it does:**
-   - Finds the `Apple_HFS` slice on the disc via `diskutil list`
-   - `dd`s that slice to `~/cd-archive/<name>.iso` — **this is the permanent archive, keep it**
+   - Finds the `Apple_HFS` slice on the disc (auto-detect is fragile — prefer `--device /dev/diskXsY` when multiple slices or drives appear)
+   - Images that slice with **ddrescue** to `~/cd-archive/<name>.iso` — **this is the permanent archive, keep it** (`--slow` adds retries for badly aged discs)
    - Extracts everything to `~/Desktop/<name>/` with `impluse-hfs`
    - If one bad file kills the whole-volume extract, it automatically falls back to folder-by-folder and tells you which items need manual attention
    - Ejects the disc when done
@@ -44,7 +46,7 @@ Turns an OS 9-era HFS CD into a permanent `.iso` archive plus an extracted folde
 
 ## Known limitations
 
-- **Scratched discs**: plain `dd` dies on bad sectors instead of retrying them. `ddrescue` (with retries) is on the roadmap — for now, a disc that won't image cleanly is a job for patience, not this script.
+- **Scratched discs**: imaging uses `ddrescue` with retries now; `--slow` is more conservative still. A disc that won't image cleanly after that is a job for patience, not software.
 - **Empty filenames** on the disc can't exist on APFS; one kills a whole-volume extract (the script's folder-by-folder fallback handles it).
 - **Duplicate names** differing only in ways APFS normalizes (case, odd MacRoman characters) → `dupFNErr (-48)`. Extract the siblings individually.
 - A file genuinely **0 bytes on the disc** (a failed 1999 burn) is just gone. `impluse-hfs list` shows real fork sizes, so you can tell these apart from tool failures.

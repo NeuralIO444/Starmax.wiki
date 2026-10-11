@@ -12,11 +12,12 @@ One-button rescue pipeline for **OS 9-era HFS CDs** on a modern Mac. macOS dropp
 
 ```bash
 # 1. Insert the CD, click "Ignore" if macOS asks (never Initialize).
-# 2. Rip + extract:
+# 2. Rip + extract (use --device when unsure):
 scripts/rip-old-mac-cd.sh "My CD Name"
 # 3. Sort into keepers — dry run first, then for real:
-scripts/rescue-cd.sh
-scripts/rescue-cd.sh --go
+scripts/rescue-cd.sh --src "~/Desktop/My CD Name" --name "My-CD" --go --clone
+# Batch a whole folder of extracts:
+scripts/batch-rescue.sh --only 'Starmax*' --clone --convert-pict ~/Desktop/
 ```
 
 ## Wiki pages
@@ -30,11 +31,12 @@ scripts/rescue-cd.sh --go
 
 - **Starmax.CD.22** (1999) — QuarkXPress-era design disc, ~2,600 files recovered to a keepers archive
 - **Starmax 4** (1998) — backup CD, full rip + extract + sort
+- **Starmax 1** — both slices imaged, extracted, and sorted (needed the GP60 drive below)
 - Side recoveries: a 1998 Netscape bookmarks file (347 links) and the CreamSoda freeware font collection (20 fonts → modern TTF)
 
 ## Status
 
-Works on Apple Silicon (Mac Studio) with a USB optical drive. The rip script is lightly tested — **always verify your ISO** (timestamp + size) before ejecting the disc; see [[How to Rip a CD]]. Roadmap: one-button Mac app, `ddrescue` for scratched discs, automatic volume-name detection, PICT → PNG conversion.
+Phase 1 (rip) + Phase 2 (rescue) + Phase 3 (clone mode, batch rescue, PICT conversion, harden audit) are on `main`; Mac app skeleton is on `mac-app-skeleton`. Works on Apple Silicon (Mac Studio). Preferred drive is now the HL-DT-ST DVDRAM **GP60NB60** — more reliable on aged 1990s CDs than the LG WH16NS40. **Always verify your ISO** (timestamp + size) before ejecting the disc; see [[How to Rip a CD]].
 
 ## License
 
