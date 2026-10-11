@@ -53,10 +53,11 @@ In `~/Desktop/CD-Archive/<disc-name>/`:
 | `_junk/` | Finder caches, prefs, dead OS parts — trash this yourself after reviewing |
 | `_review/` | Unknowns for you to eyeball |
 | `<disc>-keepers.zip` | The archive |
-| `loot-report.txt` | Every font, Quark doc, image, and possible email listed |
+| `loot-report.md` / `loot-report.json` | Every font, Quark doc, image, and possible email listed (Markdown + JSON) |
 | `keepers.manifest.json` | Machine-readable manifest (with `--go`) |
+| `rescue.log` | Full run log |
 
-`loot-report.txt` also ends with a **modernize checklist**: font suitcases → TTF, `.QXD` → InDesign, `.PICT` → PNG. See [[Opening Rescued Files]].
+The loot report also ends with a **modernize checklist**: font suitcases → TTF, `.QXD` → InDesign, `.PICT` → PNG. See [[Opening Rescued Files]].
 
 ## Rules the script follows
 
