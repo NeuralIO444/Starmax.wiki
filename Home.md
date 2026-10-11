@@ -10,6 +10,15 @@ One-button rescue pipeline for **OS 9-era HFS CDs** on a modern Mac. macOS dropp
 
 ## Quick start
 
+Easiest path: the [[TUI Wizard|TUI-Wizard]] — one guided session (on the `tui-wizard` branch):
+
+```bash
+git checkout tui-wizard
+python3 scripts/starmax-wizard.py
+```
+
+Or run the scripts by hand:
+
 ```bash
 # 1. Insert the CD, click "Ignore" if macOS asks (never Initialize).
 # 2. Rip + extract (use --device when unsure):
